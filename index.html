@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NGO M&E Dashboard | Mutila Kasonkomona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--black:#090c0f;--dark:#0e1318;--card:#131a22;--border:#1e2a35;--gold:#c9a84c;--white:#f0ece4;--muted:#6b7a8d;--teal:#2a8f6f;--red:#c0392b;--blue:#2e86ab;--orange:#e67e22;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;}
+  header{background:var(--dark);border-bottom:1px solid var(--border);padding:3rem 2rem 2.5rem;text-align:center;}
+  .back-link{display:inline-block;font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:2rem;}
+  .back-link:hover{color:var(--gold);}
+  .project-tag{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem;}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.1;margin-bottom:1rem;max-width:720px;margin-left:auto;margin-right:auto;}
+  h1 span{color:var(--gold);}
+  .meta{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1.5rem;}
+  .meta-item{font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--muted);}
+  .meta-item strong{color:var(--white);}
+  main{max-width:900px;margin:0 auto;padding:3.5rem 2rem 5rem;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:3.5rem;}
+  .kpi-card{background:var(--card);padding:1.5rem;text-align:center;}
+  .kpi-value{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;line-height:1;margin-bottom:0.4rem;}
+  .kpi-label{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+  h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--white);margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border);}
+  h3{font-family:'DM Mono',monospace;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin:1.8rem 0 0.6rem;}
+  p{color:#b0aaa0;margin-bottom:1rem;font-size:0.95rem;}
+  section{margin-bottom:3.5rem;}
+  .chart-block{background:var(--dark);border:1px solid var(--border);padding:1.5rem;margin:1.5rem 0;text-align:center;}
+  .chart-block img{width:100%;height:auto;display:block;}
+  .chart-caption{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;color:var(--muted);margin-top:0.8rem;}
+  .finding{background:var(--card);border-left:3px solid var(--gold);padding:1rem 1.5rem;margin-bottom:1rem;font-size:0.9rem;color:#b0aaa0;}
+  .finding strong{color:var(--white);}
+  .finding.teal{border-left-color:var(--teal);}
+  .finding.red{border-left-color:var(--red);}
+  .indicator-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.5rem 0;}
+  .indicator-card{background:var(--card);border:1px solid var(--border);padding:1.2rem 1.5rem;}
+  .indicator-name{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
+  .indicator-rate{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--teal);}
+  .indicator-detail{font-size:0.8rem;color:var(--muted);margin-top:0.3rem;}
+  .tools-row{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;}
+  .tool-chip{background:var(--card);border:1px solid var(--border);font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;padding:0.3rem 0.8rem;color:var(--gold);}
+  pre{background:var(--card);border:1px solid var(--border);padding:1.2rem 1.5rem;overflow-x:auto;font-family:'DM Mono',monospace;font-size:0.78rem;line-height:1.65;color:#9db8cc;margin:1rem 0;}
+  .cm{color:var(--muted);}.ck{color:var(--gold);}.cs{color:var(--teal);}
+  footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;color:var(--muted);}
+  footer a{color:var(--gold);text-decoration:none;}
+  @media(max-width:640px){.kpi-grid{grid-template-columns:1fr 1fr;}.indicator-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" class="back-link">← Back to Portfolio</a>
+  <div class="project-tag">Monitoring & Evaluation · NGO · USAID · Dashboard</div>
+  <h1>Zambia Nutrition Programme<br/><span>M&E Dashboard 2023–2024</span></h1>
+  <div class="meta">
+    <div class="meta-item"><strong>Author</strong> &nbsp;Mutila Kasonkomona</div>
+    <div class="meta-item"><strong>Tools</strong> &nbsp;Python, Pandas, Matplotlib</div>
+    <div class="meta-item"><strong>Context</strong> &nbsp;USAID-Funded NGO · 5 Provinces</div>
+    <div class="meta-item"><strong>Year</strong> &nbsp;2025</div>
+  </div>
+</header>
+<main>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--gold);">96%</div><div class="kpi-label">Overall Achievement</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--teal);">7,320</div><div class="kpi-label">Children Screened</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--teal);">2,518</div><div class="kpi-label">Mothers Trained</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--blue);">$581K</div><div class="kpi-label">Budget Utilised</div></div>
+  </div>
+
+  <section>
+    <h2>Project Overview</h2>
+    <p>Monitoring and Evaluation (M&E) dashboards are essential tools for NGOs and development organisations receiving international donor funding. Donors like USAID, the Global Fund, and DFID require regular progress reports showing targets vs actuals, geographic reach, budget utilisation, and outcome improvements.</p>
+    <p>This project simulates a USAID-funded nutrition programme operating across 5 Zambian provinces over 6 quarters (Q1 2023 – Q2 2024). The M&E dashboard tracks four key performance indicators, provincial reach, budget utilisation, and child malnutrition outcome indicators from baseline to endline.</p>
+    <div class="tools-row">
+      <span class="tool-chip">Python 3</span><span class="tool-chip">Pandas</span><span class="tool-chip">Matplotlib</span><span class="tool-chip">NumPy</span><span class="tool-chip">GridSpec</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Programme Indicators</h2>
+    <div class="indicator-grid">
+      <div class="indicator-card">
+        <div class="indicator-name">Children Screened for Malnutrition</div>
+        <div class="indicator-rate">96%</div>
+        <div class="indicator-detail">7,320 of 7,600 target · All 6 quarters tracked</div>
+      </div>
+      <div class="indicator-card">
+        <div class="indicator-name">Mothers Receiving Nutrition Training</div>
+        <div class="indicator-rate">97%</div>
+        <div class="indicator-detail">2,518 of 2,600 target · Consistent improvement</div>
+      </div>
+      <div class="indicator-card">
+        <div class="indicator-name">Health Facilities Supported</div>
+        <div class="indicator-rate">97%</div>
+        <div class="indicator-detail">174 of 180 target · 5 provinces covered</div>
+      </div>
+      <div class="indicator-card">
+        <div class="indicator-name">Community Health Workers Trained</div>
+        <div class="indicator-rate">95%</div>
+        <div class="indicator-detail">568 of 600 target · Cumulative tracking</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dashboards & Visualisations</h2>
+    <h3>Main M&E Dashboard — 6 Panels</h3>
+    <p>The dashboard covers all four programme indicators, provincial reach over time, budget utilisation, child malnutrition outcome improvements from baseline to endline, and cumulative CHW training progress.</p>
+    <div class="chart-block">
+      <img src="me_dashboard.png" alt="NGO M&E Dashboard 2023-2024"/>
+      <div class="chart-caption">Fig 1. Six-panel M&E dashboard — Zambia Nutrition Programme Q1 2023 to Q2 2024</div>
+    </div>
+    <h3>Achievement Rate Heatmap</h3>
+    <p>The heatmap shows at a glance which indicators were on track, ahead, or behind target in each quarter — exactly the format donor reporting teams need.</p>
+    <div class="chart-block">
+      <img src="me_heatmap.png" alt="M&E achievement rate heatmap"/>
+      <div class="chart-caption">Fig 2. Achievement rate heatmap — Indicator × Quarter (% of target achieved)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Code Sample</h2>
+<pre><span class="cm"># Calculate achievement rate per indicator per quarter</span>
+achievement_matrix = []
+<span class="ck">for</span> ind, data <span class="ck">in</span> indicators.items():
+    row = [a/t*100 <span class="ck">for</span> a, t <span class="ck">in</span> zip(data[<span class="cs">"actual"</span>], data[<span class="cs">"target"</span>])]
+    achievement_matrix.append(row)
+
+<span class="cm"># Overall programme achievement</span>
+overall = np.mean([
+    sum(d[<span class="cs">"actual"</span>]) / sum(d[<span class="cs">"target"</span>]) * 100
+    <span class="ck">for</span> d <span class="ck">in</span> indicators.values()
+])
+<span class="ck">print</span>(f<span class="cs">"Overall achievement: {overall:.0f}%"</span>)  <span class="cm"># 96%</span></pre>
+    <p>Full source code on <a href="https://github.com/CodeWithRas" style="color:var(--gold);">GitHub →</a></p>
+  </section>
+
+  <section>
+    <h2>Key Findings</h2>
+    <div class="finding teal"><strong>1. Programme achieved 96% of all targets across 6 quarters.</strong><br/>All four indicators consistently met or exceeded 90% of quarterly targets — a strong performance record for donor reporting and programme continuation funding.</div>
+    <div class="finding"><strong>2. Child stunting reduced by 8.6 percentage points over the programme period.</strong><br/>Stunting dropped from 28.4% at baseline to 19.8% at endline — a 30% relative reduction. This is the headline outcome donors care about most.</div>
+    <div class="finding teal"><strong>3. Lusaka and Copperbelt drove the highest reach numbers.</strong><br/>Urban provinces consistently screened more children per quarter due to higher facility density. Eastern and Northern provinces showed slower but steady growth, requiring targeted support.</div>
+    <div class="finding red"><strong>4. Q1 2023 underperformed across all indicators.</strong><br/>The first quarter showed the weakest results — typical of programme startup delays. By Q3 the programme had corrected and exceeded targets in most indicators.</div>
+  </section>
+</main>
+<footer>Mutila Kasonkomona &nbsp;·&nbsp; Data Analyst, Lusaka &nbsp;·&nbsp;<a href="https://github.com/CodeWithRas">GitHub</a> &nbsp;·&nbsp;<a href="mailto:officialmutila@gmail.com">officialmutila@gmail.com</a> &nbsp;·&nbsp;<a href="https://wa.me/260972008816">WhatsApp</a></footer>
+</body>
+</html>
